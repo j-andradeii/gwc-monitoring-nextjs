@@ -191,5 +191,5 @@ phone: `.gcs-open-app` strip with a navy pill `.gcs-open-app-btn` (`--color-navy
 uppercase 700) and a one-line hint. The footer wraps (`.ways-to-give-page .compact-qr { flex-wrap: wrap }`) so
 the strip takes its own row. If the strip would sit under the "QR code saved" toast it scrolls itself to the
 centre. Links come from `src/lib/payment-app-link.ts` (spec 004): Android always uses an `intent://` URL with the
-Play Store as Chrome's fallback; iPhone tries the app's `deepLink` (GCash only) and falls back to the App Store,
-otherwise links straight to the App Store.
+Play Store as Chrome's fallback; iPhone never uses a custom scheme (iOS shows an "invalid address" alert a page
+can't hide) — it links to the app's `iosUniversalLink` (GCash only), otherwise straight to the App Store.

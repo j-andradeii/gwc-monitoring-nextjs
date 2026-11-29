@@ -91,3 +91,36 @@ Pre-run `git status --short`: ` M .github/workflows/deploy.yml`, ` M docs/specs/
 - Process — this run's spec/checklist note was written after the code edits, not before — the owner's paste
   arrived mid-run and the scope was settled while editing — none; recorded for the record.
 - M008–M011 open for the owner (real phones).
+
+### Run 2026-11-29 (follow-up: iOS universal link) · Pre-run HEAD: `8c0e14d`
+Pre-run `git status --short`: clean.
+
+#### Implementation
+- [x] T017 [FR-012] `iosUniversalLink`; iOS uses it as href; remove the custom-scheme timer path — `src/lib/payment-app-link.ts` · verified by tsc + reading
+- [x] T018 [FR-012] GCash `iosUniversalLink` — `src/data/giveData.ts` · verified by reading
+- [x] T019 [FR-012] button is a plain link on iOS (no click interception) — `src/components/landing/give/OpenPaymentAppButton.tsx` · verified by tsc + lint
+- [x] T020 [FR-012] skill note — `docs/skills/ui-ux/references/components.md` · verified by reading
+
+#### Verification
+- [x] V011 `pnpm run lint`, `npx tsc --noEmit`, `pnpm run build` exit 0 after the last edit
+- [x] V012 `coding-style` / `ui-ux` checklists re-run on this run's diff; no custom scheme reachable on iOS (`grep` for `window.location` / `iosDeepLink` in `src` is empty)
+
+- [x] V013 [FR-012] Playwright `e2e/give-open-payment-app.spec.ts` (chromium + Mobile Chrome, iPhone and Android user agents, share sheet stubbed, QR image and outbound pages answered locally): 4 passed; the iPhone test fails on the pre-run code (href was the App Store page, click went through the `gcash://` timer path)
+
+#### Manual checks
+- [x] T021 [FR-012] e2e spec — `e2e/give-open-payment-app.spec.ts` · verified by V013
+- [ ] M012 [FR-012] iPhone (Safari and Brave), GCash installed: **Open GCash** opens GCash with no "invalid address" alert
+- [ ] M013 [FR-012] iPhone, GCash not installed: **Open GCash** opens gcash.com's getting-started page in a new tab, no alert
+
+#### Evidence (2026-11-29, after the last edit)
+- V011 lint exit 0 (31 warnings, none in this run's files) · tsc exit 0 · build exit 0.
+- V012 `git diff -U0 -- src` has no `any` / `@ts-ignore` / `console.log` / hex; no CSS change; `grep` for
+  `iosDeepLink|openDeepLink|itms-apps` in `src` is empty; ui-ux `components.md` updated.
+- V013 iPhone: href `https://www.gcash.com/getting-started?redirect=gcash%3A%2F%2F…006300000100`, `target=_blank`,
+  click opens it in a new tab, giving page stays, no `gcash:` / `itms-apps:` navigation. Android: intent URL with
+  Play Store fallback unchanged.
+
+#### Gap list (2026-11-29)
+- M012–M013 — the iOS universal-link hand-off itself (app opens, no alert) only happens on a real iPhone; Playwright
+  can't run iOS app hand-off — owner checks on a phone.
+- T021 was added after the spec note (the e2e request came mid-run) — scope note only.

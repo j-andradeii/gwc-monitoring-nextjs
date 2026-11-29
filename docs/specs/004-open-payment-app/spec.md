@@ -137,3 +137,22 @@ What changed, and why it supersedes FR-002, FR-003 and FR-004:
 - Other devices: desktop has no app to open; mobile platforms other than Android/iOS still show no button.
 - Not adopted from the paste: the redirect page / smart-link service (the button already picks the link per
   device in code).
+
+### Run 2026-11-29 (follow-up: no "invalid address" alert on iPhone)
+Request (verbatim): "'src/app/(public)/give/ways-to-give/page.tsx' in when clicking open app from gcash it has this
+browser pop: [screenshot: Brave on iPhone — "Cannot Open Page. Brave cannot open the page because it has an invalid
+address."] how to prevent that"
+
+Cause: on iOS the button navigates to the custom scheme `gcash://…`; when the browser can't hand it to an app, iOS
+shows that alert, and a web page can't suppress or detect it beforehand.
+
+- **FR-012** iPhone/iPad never navigates to a custom scheme. An app with an `iosUniversalLink` (an `https` link the
+  app claims in its own `apple-app-site-association`) uses it as the button's plain `href` (new tab): iOS opens the
+  installed app, otherwise the browser loads that web page — no alert. GCash:
+  `https://www.gcash.com/getting-started?redirect=<encoded gcash://com.mynt.gcash/app/006300000100>` (component
+  "Allow redirect for getting-started" in GCash's AASA, read 2026-11-29). Apps without one open the App Store page,
+  as before. Supersedes FR-011's deep-link-then-timer path (`openDeepLinkWithStoreFallback` is removed).
+- Trade-off: GCash not installed on iPhone now lands on gcash.com's getting-started page (which links to the App
+  Store) instead of the App Store app.
+- Android unchanged (intent URLs never show this alert; Chrome falls back to the Play Store).
+- Skills read: `coding-style`, `ui-ux` (`references/components.md`). No style change.

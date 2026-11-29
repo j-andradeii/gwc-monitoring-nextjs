@@ -89,6 +89,12 @@ export const givingChannels: GivingChannel[] = [
       // ("Allow redirect for getting-started"). Express Send (send to a GCash
       // number) is …/app/006300000300 in the same file.
       deepLink: 'gcash://com.mynt.gcash/app/006300000100',
+      // Same file, same entry: www.gcash.com/getting-started with that link as
+      // `redirect` is claimed by the GCash app, so iOS opens it with no
+      // "invalid address" alert; without the app it loads GCash's web page.
+      iosUniversalLink: `https://www.gcash.com/getting-started?redirect=${encodeURIComponent(
+        'gcash://com.mynt.gcash/app/006300000100'
+      )}`,
     },
     instructions: [
       'Open your GCash app',
