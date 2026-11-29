@@ -78,7 +78,8 @@ Every task starts from the skills in `docs/skills/`. Their index loads with this
    About what exists, the code wins: a skill or a line of this file that names a missing file or a wrong
    signature is fixed in the same change.
 3. **Don't copy the drift.** Each skill's "Legacy and drift" lists what the code does today that new code must
-   not repeat. Fixing a drift item is its own task unless the request asks for it.
+   not repeat. Fixing a drift item is its own task unless the request asks for it — except SOLID/DRY: code a
+   task touches that breaks them is refactored in that task (`coding-style` "SOLID and DRY").
 4. **Run each opened skill's "Checklist before shipping"** against the diff before reporting (V004).
 5. **Keep the skills true.** A change to a documented pattern updates its skill in the same change.
 6. **Never paste a secret, token, `.env*` value, spreadsheet ID, real name or email** into a skill, spec,
@@ -159,6 +160,11 @@ Format: `- [ ] ID [FR-00n] description — path · verified by <test path | chec
 ```
 
 ## Key rules (details in the skills)
+
+- **Standing rule — SOLID and DRY.** Every component, hook, store, helper and route handler has one
+  responsibility, small props, extends by data/props, and depends on the app's abstractions (`apiClient`,
+  `src/lib`, `src/core`); nothing is written twice. New code follows it, and code a task touches is refactored
+  to it in the same task (`coding-style`).
 
 - Pages are Server Components that export `metadata` and render one `<Name>Client />` island; `'use client'`
   only where state, effects or PrimeReact need it (`routing`, `coding-style`).
