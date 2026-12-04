@@ -7,7 +7,7 @@ task also opens `coding-style`.
 
 | Skill (folder) | Covers | Open it when the task… | Detail |
 |---|---|---|---|
-| [`coding-style/`](coding-style/SKILL.md) | File names and folders, `'use client'` placement, exports and barrels, header comments, aliases, page + `*Client` split, comments that explain *why*, lint/tsc bar | writes or changes any code in `src/` (every code task) | — |
+| [`coding-style/`](coding-style/SKILL.md) | File names and folders, `'use client'` placement, exports and barrels, header comments, aliases, page + `*Client` split, comments that explain *why*, SOLID and DRY (incl. refactoring touched code), lint/tsc bar | writes or changes any code in `src/` (every code task) | — |
 | [`security/`](security/SKILL.md) | `middleware.ts` headers and CSP, `X-ACCESS-TOKEN`/`X-ACCESS` encryption (`core/crypto.ts`), httpOnly cookies, env keys and `NEXT_PUBLIC_*`, route-handler input validation, uploads, secrets in code | touches `middleware.ts`, CSP, headers, `core/config.ts`, `core/crypto.ts`, an env key, a route handler in `src/app/api`, file uploads, or adds an external domain (images, iframes, fetch) | `references/env-keys.md` |
 | [`authentication/`](authentication/SKILL.md) | Login (`auth.service.ts`), `getSelf`, `useUserStore`, `AuthGuard`/`RoleGuard`, `useAuth` role helpers, token refresh, logout, `returnUrl` | touches sign-in, sign-out, the admin guard, roles, the user store, session expiry or `/self` | `references/auth-flow.md` |
 | [`api-client/`](api-client/SKILL.md) | `apiClient` (`target: 'app' \| 'api'`), `ApiResponse`/`ApiError`, `QUERY_KEYS`, `queryClient` defaults, query hooks in `hooks/queries`, mutation hooks in `hooks/mutations`, inline `useMutation` for public forms, invalidation | adds or changes a call to the external API or a Next route handler, a query/mutation hook, a query key, caching, or loading state | `references/endpoint-map.md` |
@@ -41,7 +41,8 @@ Every code task also opens `coding-style`.
    what exists in the code, the code wins: a skill that names a missing file or a wrong signature is fixed in
    the same change.
 2. **Rules are for new code.** Each skill's "Legacy and drift" lists what the code does today that new code must
-   not repeat. Fixing a drift item is its own task (and spec) unless the request asks for it.
+   not repeat. Fixing a drift item is its own task (and spec) unless the request asks for it. Exception:
+   SOLID/DRY — code a task touches that breaks them is refactored in that task (`coding-style`).
 3. **Run each opened skill's "Checklist before shipping"** against the diff before reporting (spec checklist
    line V004).
 4. **Keep them true.** A change to a documented pattern updates its skill in the same change.

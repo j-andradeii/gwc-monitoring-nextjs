@@ -13,3 +13,5 @@ proven. The steps and templates are in `CLAUDE.md` ("Every task leaves a spec").
 | [006-add-sermon-weavers-investors-dreamers](006-add-sermon-weavers-investors-dreamers/spec.md) | Sermon id `46` "Wanted: Weavers, Investors, and Dreamers" (2 Corinthians 4:13–18); featured flag moves from `45` | none | Implemented | 2026-11-27 |
 | [006-platform-admin-portal](006-platform-admin-portal/spec.md) | Platform admin portal: own sign-in (platform admins only) + read-only tenant → church → campus directory | none | Awaiting verification | 2026-11-26 |
 | [007-signin-rate-limit-countdown](007-signin-rate-limit-countdown/spec.md) | Sign-in: on 429, show the wait from `Retry-After` with a countdown | none | Implemented | 2026-11-28 |
+| [008-hide-open-payment-app](008-hide-open-payment-app/spec.md) | Ways to Give: hide the **Open GCash/BPI/BDO** button for now (component and links kept) | none | Implemented | 2026-11-29 |
+| [009-solid-dry-coding-style](009-solid-dry-coding-style/spec.md) | `coding-style` skill: SOLID and DRY rules; touched code is refactored to them | none | Implemented | 2026-11-29 |

@@ -185,8 +185,9 @@ Don't add an always-visible scrollbar. Horizontal carousels may hide theirs on p
 
 ### QR save → open the payment app (Ways to Give only)
 `DownloadQRButton` takes an optional `onSaved(result)` that fires only when the file really saved (`shared` /
-`downloaded`), never after a cancelled share sheet or failed fetch; other callers leave it unset. Ways to Give
-uses it to mount `OpenPaymentAppButton` (`components/landing/give/`) in that card's `.compact-qr` footer on a
+`downloaded`), never after a cancelled share sheet or failed fetch; other callers leave it unset. **Off for now
+(spec 008): no caller passes it and the Open button below is not mounted; the component, styles and links stay
+for re-enabling.** Ways to Give used it to mount `OpenPaymentAppButton` (`components/landing/give/`) in that card's `.compact-qr` footer on a
 phone: `.gcs-open-app` strip with a navy pill `.gcs-open-app-btn` (`--color-navy` / `--color-on-navy`, 44px,
 uppercase 700) and a one-line hint. The footer wraps (`.ways-to-give-page .compact-qr { flex-wrap: wrap }`) so
 the strip takes its own row. If the strip would sit under the "QR code saved" toast it scrolls itself to the
